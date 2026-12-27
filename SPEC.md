@@ -1,6 +1,6 @@
 # Chess GPT: project spec
 
-Status: draft
+Status: in progress. Milestone 1 (data) is done; milestone 2 (pretraining) is next.
 
 ## Goal
 
@@ -54,20 +54,27 @@ A 1M model will play badly, and that is expected. Its job is to prove the pipeli
 
 ## Milestones
 
-1. **Data:** download, filter and tokenize games, with a held-out test set
+1. **Data (done):** download, filter and tokenize games, with a held-out test set
 2. **Pretraining:** confirm the model can memorize a tiny sample (a bug check), then do the full run
 3. **Evaluation:** build the evaluation and record the baseline
-4. **Fine-tuning:** train on the narrower dataset and compare
+4. **Fine-tuning:** train on the narrower dataset and compare. This also needs a second test set of strong-player games (2000+) from a different month, so we can measure what improved as well as what got worse.
 5. **Play:** play against it in the terminal
 
-## Open decisions
+## Decided
 
-| Decision | Options | Starting suggestion |
+| Decision | Choice |
+|---|---|
+| Move format | One token per character, 32 tokens in total. Games look like `1.e4 e5 2.Nf3`. |
+| Framework | PyTorch |
+| Pretraining data | The first 500 MB of Lichess's November 2026 file: about 755,000 games after filtering, or 296 million tokens |
+| Filters | Both players rated 1200+, no bullet, no bots, at least 10 full moves, no abandoned games, no duplicates |
+| Split | 98% training, 1% validation, 1% test, by whole games |
+
+## Still open
+
+| Decision | Options | Leading option |
 |---|---|---|
 | Fine-tuning target | Strong players, Stockfish's best moves, one player's style, my own games | Strong players: simplest to source and easy to measure |
-| Move format | One token per character, or one per move | Per character: tiny vocabulary, and known to work for this |
-| Framework | PyTorch or MLX | PyTorch: more examples to learn from, and easy to move to a cloud GPU |
-| Dataset size | Hundreds of thousands to millions of games | Start with an older, smaller Lichess month and add more if needed |
 
 ## Later, if v1 works
 
