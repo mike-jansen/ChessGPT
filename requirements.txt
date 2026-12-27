@@ -1,3 +1,5 @@
 chess==2.1.0
 numpy==2.5.5
 torch==2.16.0
+zstandard==0.26.0
+pytest==9.2.0

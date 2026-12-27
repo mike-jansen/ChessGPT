@@ -4,7 +4,7 @@ Training a small GPT-style model from scratch to play chess, then fine-tuning it
 
 The model is never told the rules. It learns by predicting the next move in real human games. See [SPEC.md](SPEC.md) for the full plan.
 
-**Status:** just getting started. Next up is the data pipeline (milestone 1).
+**Status:** the data pipeline is done (milestone 1). Next up is pretraining (milestone 2).
 
 ## Setup
 
@@ -12,6 +12,14 @@ The model is never told the rules. It learns by predicting the next move in real
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+## Prepare the data
+
+Downloads the first 500 MB of a Lichess month, then filters, cleans, tokenizes and splits the games into `data/`:
+
+```bash
+python prepare_data.py
 ```
 
 ## The old version
