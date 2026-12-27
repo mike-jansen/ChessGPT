@@ -9,6 +9,7 @@ SQ_SIZE = WIDTH // 8
 WHITE = (240, 217, 181)
 BROWN = (181, 136, 99)
 RED = (255, 80, 80)
+IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
 
 # Initialize Pygame
 pygame.init()
@@ -26,7 +27,7 @@ def load_images():
     for color in ['w', 'b']:
         for piece in pieces:
             filename = f"{color}{piece}.png"
-            path = os.path.join("images", filename)
+            path = os.path.join(IMAGES_DIR, filename)
             image = pygame.image.load(path)
             image = pygame.transform.scale(image, (SQ_SIZE, SQ_SIZE))
             piece_images[color + piece] = image
@@ -72,13 +73,13 @@ def update_display(selected_square=None):
     draw_pieces()
     pygame.display.flip()
 
-import chessgpt  # import your AI module
+import player  # import your AI module
 def make_black_move():
     if board.turn == chess.BLACK:
         # passing the board layout as FEN makes parsing easier, question is just if GPT understands FEN or if you need to use ASCII
-        # san_move = chessgpt.choose_black_move(board.fen())  # FEN Representation
-        # uci_move = chessgpt.choose_black_move(str(board))  # ASCII Representation
-        san_move = chessgpt.choose_black_move(board.fen())
+        # san_move = player.choose_black_move(board.fen())  # FEN Representation
+        # uci_move = player.choose_black_move(str(board))  # ASCII Representation
+        san_move = player.choose_black_move(board.fen())
 
         if san_move:
             move = board.parse_san(san_move)
@@ -117,14 +118,9 @@ def main():
                             board.push(move)
                             selected_square = None
                             update_display()  # Call before wait to show updated board with move
-                            pygame.image.save(screen, "chess_board.png")  # Save the current board state as an image
                             pygame.time.wait(300)
                             make_black_move()
                             update_display()
-                            pygame.image.save(screen, "chess_board.png")  # Save the current board state as an image
-
-
-                            # pygame.image.save(screen, "chess_board.png")  # Save the current board state as an image
 
                         else:
                             selected_square = None

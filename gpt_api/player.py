@@ -1,7 +1,5 @@
 from openai import OpenAI
 import chess
-import base64
-import os
 import json
 
 client = OpenAI()
@@ -12,7 +10,6 @@ def choose_black_move(fen):
     # legal_moves = [board.san(move) for move in list(board.legal_moves)]
     # move = get_random_move(legal_moves)
 
-    # move = get_ai_response(image)
     move = get_ai_response(fen)
     return move
 
@@ -21,11 +18,6 @@ def get_random_move(legal_moves):
     move = random.choice(legal_moves)
     return move.uci()
 
-# encode image into base64 (text)
-def encode_image(image_path):
-    with open(image_path, "rb") as image_file:
-        return base64.b64encode(image_file.read()).decode("utf-8")
-    
 def get_legal_moves(fen):
     # print("Function: retrieving legal board moves...")
     board = chess.Board(fen)
